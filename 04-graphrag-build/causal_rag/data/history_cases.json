@@ -1,0 +1,161 @@
+{
+  "_comment": "5 history cases — structural snapshots used by H4 temporal compatibility. Values are best-effort point estimates from FRED / IMF COFER / WGC / GPR / V-Dem.",
+  "cases": [
+    {
+      "id": "1971_nixon_shock",
+      "date": "1971-08-13",
+      "label": "Nixon Shock — USD gold convertibility suspended",
+      "structural_snapshot": {
+        "A1": 0.71, "A2": 0.06, "A3": -0.001, "A4": -150,
+        "B1": 8.0, "B2": 0.018, "B3": 0.36,
+        "C1": 0.20, "C2": 2.8, "C3": 0.0,
+        "D1": 0.85, "D2": 0.0, "D3": 100,
+        "E1": 0.0, "E2": 0.65
+      },
+      "actual_path": {"T+30_pct": 0.20, "T+90_pct": 0.43, "T+10y_pct": 23.3}
+    },
+    {
+      "id": "1973_oil_crisis",
+      "date": "1973-10-06",
+      "label": "Yom Kippur war + OPEC oil embargo",
+      "structural_snapshot": {
+        "A1": 0.69, "A2": 0.07, "A3": -0.005, "A4": -100,
+        "B1": 8.0, "B2": 0.026, "B3": 0.34,
+        "C1": 0.22, "C2": 4.2, "C3": 0.5,
+        "D1": 0.82, "D2": 0.0, "D3": 100,
+        "E1": 0.0, "E2": 0.60
+      },
+      "actual_path": {"T+30_pct": 0.05, "T+730_pct": 1.5}
+    },
+    {
+      "id": "1979_volcker_shock",
+      "date": "1979-10-06",
+      "label": "Volcker Saturday Night Special — Fed switches to monetary aggregate targeting at 11% rates",
+      "structural_snapshot": {
+        "A1": 0.70, "A2": 0.06, "A3": -0.005, "A4": -50,
+        "B1": 9.0, "B2": 0.025, "B3": 0.32,
+        "C1": 0.25, "C2": 3.5, "C3": 0.5,
+        "D1": 0.78, "D2": 0.0, "D3": 100,
+        "E1": 0.0, "E2": 0.55
+      },
+      "actual_path": {"T+30_pct": 0.10, "T+90_pct": 0.30, "T+10y_pct": -0.69}
+    },
+    {
+      "id": "1985_plaza_accord",
+      "date": "1985-09-22",
+      "label": "Plaza Accord — G5 coordinated intervention to weaken USD vs JPY/DEM",
+      "structural_snapshot": {
+        "A1": 0.57, "A2": 0.06, "A3": -0.028, "A4": -100,
+        "B1": 8.5, "B2": 0.052, "B3": 0.43,
+        "C1": 0.30, "C2": 1.5, "C3": 0.2,
+        "D1": 0.85, "D2": 0.0, "D3": 100,
+        "E1": 0.0, "E2": 0.45
+      },
+      "actual_path": {"T+30_pct": 0.05, "T+730_pct": 0.20}
+    },
+    {
+      "id": "1992_erm_crisis",
+      "date": "1992-09-16",
+      "label": "Black Wednesday — UK exits ERM, Soros breaks the Bank of England",
+      "structural_snapshot": {
+        "A1": 0.58, "A2": 0.05, "A3": -0.008, "A4": -150,
+        "B1": 8.5, "B2": 0.045, "B3": 0.62,
+        "C1": 0.50, "C2": 2.0, "C3": 0.3,
+        "D1": 0.65, "D2": 0.01, "D3": 100,
+        "E1": 0.0, "E2": 0.36
+      },
+      "actual_path": {"T+30_pct": 0.01, "T+90_pct": -0.03, "T+10y_pct": 0.66}
+    },
+    {
+      "id": "1997_asian_financial_crisis",
+      "date": "1997-07-02",
+      "label": "Thai baht float, contagion to Korea/Indonesia/Malaysia, EM crisis",
+      "structural_snapshot": {
+        "A1": 0.62, "A2": 0.06, "A3": -0.018, "A4": -200,
+        "B1": 8.5, "B2": 0.015, "B3": 0.59,
+        "C1": 0.65, "C2": 2.0, "C3": 0.3,
+        "D1": 0.65, "D2": 0.0, "D3": 100,
+        "E1": 0.0, "E2": 0.34
+      },
+      "actual_path": {"T+30_pct": -0.03, "T+90_pct": -0.05, "T+730_pct": -0.15}
+    },
+    {
+      "id": "2014_opec_oil_crash",
+      "date": "2014-11-27",
+      "label": "OPEC declines to cut production despite oversupply — shale price war begins",
+      "structural_snapshot": {
+        "A1": 0.61, "A2": 0.25, "A3": -0.022, "A4": 477,
+        "B1": 7.5, "B2": 0.028, "B3": 1.04,
+        "C1": 1.10, "C2": 1.5, "C3": 0.6,
+        "D1": 0.61, "D2": 0.05, "D3": 100,
+        "E1": 0.0, "E2": 0.034
+      },
+      "actual_path": {"T+90_oil_pct": -0.40, "T+730_oil_pct": -0.50, "T+90_gold_pct": -0.05}
+    },
+    {
+      "id": "2015_pboc_811_reform",
+      "date": "2015-08-11",
+      "label": "PBoC moves CNY central parity closer to market — 3-day 3% devaluation shock",
+      "structural_snapshot": {
+        "A1": 0.60, "A2": 0.24, "A3": -0.024, "A4": 600,
+        "B1": 7.5, "B2": 0.024, "B3": 1.05,
+        "C1": 1.15, "C2": 1.8, "C3": 0.8,
+        "D1": 0.60, "D2": 0.06, "D3": 99.9,
+        "E1": 0.0, "E2": 0.034
+      },
+      "actual_path": {"T+30_cnh_pct": 0.03, "T+730_cnh_pct": 0.08, "T+30_gold_pct": 0.04}
+    },
+    {
+      "id": "2008_lehman_qe",
+      "date": "2008-09-15",
+      "label": "Lehman collapse, QE1 launched",
+      "structural_snapshot": {
+        "A1": 0.64, "A2": 0.10, "A3": -0.045, "A4": 50,
+        "B1": 7.5, "B2": 0.045, "B3": 0.68,
+        "C1": 0.45, "C2": 1.2, "C3": 0.8,
+        "D1": 0.63, "D2": 0.01, "D3": 100,
+        "E1": 0.0, "E2": 0.022
+      },
+      "actual_path": {"T+730_pct": 1.29}
+    },
+    {
+      "id": "2020_covid_qe_infinity",
+      "date": "2020-03-23",
+      "label": "Fed announces unlimited QE + CARES Act $2.2 T fiscal stimulus",
+      "structural_snapshot": {
+        "A1": 0.59, "A2": 0.37, "A3": -0.022, "A4": 650,
+        "B1": 7.0, "B2": 0.147, "B3": 1.27,
+        "C1": 1.20, "C2": 1.5, "C3": 2.2,
+        "D1": 0.56, "D2": 0.12, "D3": 99.8,
+        "E1": 0.25, "E2": 0.038
+      },
+      "actual_path": {"T+30_pct": 0.06, "T+90_pct": 0.18, "T+730_pct": 0.25}
+    },
+    {
+      "id": "2018_us_china_trade",
+      "date": "2018-03-22",
+      "label": "US-China trade war kickoff (Section 301 tariffs)",
+      "structural_snapshot": {
+        "A1": 0.62, "A2": 0.20, "A3": -0.024, "A4": 650,
+        "B1": 7.0, "B2": 0.038, "B3": 1.05,
+        "C1": 1.20, "C2": 1.5, "C3": 1.8,
+        "D1": 0.58, "D2": 0.08, "D3": 99.8,
+        "E1": 0.15, "E2": 0.03
+      },
+      "actual_path": {"T+730_pct": 0.20}
+    },
+    {
+      "id": "2022_swift_sanctions",
+      "date": "2022-02-26",
+      "label": "Russia central bank reserves frozen, SWIFT cutoff",
+      "structural_snapshot": {
+        "A1": 0.59, "A2": 0.32, "A3": -0.035, "A4": 1080,
+        "B1": 6.8, "B2": 0.055, "B3": 1.20,
+        "C1": 1.30, "C2": 4.0, "C3": 2.9,
+        "D1": 0.55, "D2": 0.15, "D3": 99.5,
+        "E1": 0.38, "E2": 0.040
+      },
+      "actual_path": {"T+730_pct": 0.42}
+    }
+  ]
+}

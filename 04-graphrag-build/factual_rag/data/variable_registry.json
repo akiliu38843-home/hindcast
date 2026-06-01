@@ -1,0 +1,442 @@
+{
+  "_comment": "Internal var_id → source series + metadata. Add new vars by appending here, no code changes needed.",
+  "_version": 1,
+  "variables": {
+
+    "us_cpi_yoy": {
+      "var_id": "us_cpi_yoy",
+      "label": "US CPI All Items, YoY %",
+      "level": "L0_exogenous",
+      "source": "fred",
+      "series_id": "CPIAUCSL",
+      "transform": "yoy_pct",
+      "units": "pct",
+      "frequency": "monthly"
+    },
+    "us_core_cpi_yoy": {
+      "var_id": "us_core_cpi_yoy",
+      "label": "US Core CPI (ex food/energy), YoY %",
+      "level": "L0_exogenous",
+      "source": "fred",
+      "series_id": "CPILFESL",
+      "transform": "yoy_pct",
+      "units": "pct",
+      "frequency": "monthly"
+    },
+    "us_unemployment": {
+      "var_id": "us_unemployment",
+      "label": "US unemployment rate (U-3)",
+      "level": "L0_exogenous",
+      "source": "fred",
+      "series_id": "UNRATE",
+      "units": "pct",
+      "frequency": "monthly"
+    },
+    "us_gdp_yoy": {
+      "var_id": "us_gdp_yoy",
+      "label": "US Real GDP, YoY %",
+      "level": "L0_exogenous",
+      "source": "fred",
+      "series_id": "GDPC1",
+      "transform": "yoy_pct",
+      "units": "pct",
+      "frequency": "quarterly"
+    },
+    "us_m2_yoy": {
+      "var_id": "us_m2_yoy",
+      "label": "US M2 money stock, YoY %",
+      "level": "L0_exogenous",
+      "source": "fred",
+      "series_id": "M2SL",
+      "transform": "yoy_pct",
+      "units": "pct",
+      "frequency": "monthly"
+    },
+    "fed_balance_sheet": {
+      "var_id": "fed_balance_sheet",
+      "label": "Fed total assets",
+      "level": "L0_exogenous",
+      "source": "fred",
+      "series_id": "WALCL",
+      "units": "mn_usd",
+      "frequency": "weekly"
+    },
+    "us_fiscal_deficit_pct_gdp": {
+      "var_id": "us_fiscal_deficit_pct_gdp",
+      "label": "US federal surplus or deficit / GDP",
+      "level": "L0_exogenous",
+      "source": "fred",
+      "series_id": "FYFSGDA188S",
+      "units": "pct",
+      "frequency": "annual"
+    },
+    "us_public_debt_pct_gdp": {
+      "var_id": "us_public_debt_pct_gdp",
+      "label": "US public debt / GDP",
+      "level": "L0_exogenous",
+      "source": "fred",
+      "series_id": "GFDEGDQ188S",
+      "units": "pct",
+      "frequency": "quarterly"
+    },
+    "us_current_account_pct_gdp": {
+      "var_id": "us_current_account_pct_gdp",
+      "label": "US current account balance / GDP",
+      "level": "L0_exogenous",
+      "source": "fred",
+      "series_id": "BPCAGDP",
+      "units": "pct",
+      "frequency": "quarterly"
+    },
+    "gpr_index": {
+      "var_id": "gpr_index",
+      "label": "Caldara-Iacoviello Geopolitical Risk Index (monthly)",
+      "level": "L0_exogenous",
+      "source": "gpr",
+      "series_id": "gpr",
+      "units": "index",
+      "frequency": "monthly",
+      "notes": "Raw GPR. 100 = mean of 1985-2019."
+    },
+    "gpr_30d_avg": {
+      "var_id": "gpr_30d_avg",
+      "label": "GPR daily, trailing 30-day average",
+      "level": "L0_exogenous",
+      "source": "gpr",
+      "series_id": "gpr_daily",
+      "transform": "30d_avg",
+      "units": "index",
+      "frequency": "daily"
+    },
+    "ofac_sdn_count": {
+      "var_id": "ofac_sdn_count",
+      "label": "OFAC SDN list — total entity count",
+      "level": "L0_exogenous",
+      "source": "ofac",
+      "series_id": "SDN_LIST",
+      "units": "count",
+      "frequency": "daily"
+    },
+    "ofac_sdn_monthly_adds": {
+      "var_id": "ofac_sdn_monthly_adds",
+      "label": "OFAC SDN — new designations in trailing 30 days",
+      "level": "L0_exogenous",
+      "source": "ofac",
+      "series_id": "SDN_DELTA",
+      "transform": "30d_count",
+      "units": "count",
+      "frequency": "daily"
+    },
+
+    "fed_funds_rate": {
+      "var_id": "fed_funds_rate",
+      "label": "Fed funds effective rate (daily)",
+      "level": "L1_cb_rate",
+      "source": "fred",
+      "series_id": "DFF",
+      "units": "pct",
+      "frequency": "daily"
+    },
+    "fed_funds_target_upper": {
+      "var_id": "fed_funds_target_upper",
+      "label": "Fed funds target rate, upper bound",
+      "level": "L1_cb_rate",
+      "source": "fred",
+      "series_id": "DFEDTARU",
+      "units": "pct",
+      "frequency": "daily"
+    },
+    "ecb_dfr": {
+      "var_id": "ecb_dfr",
+      "label": "ECB deposit facility rate",
+      "level": "L1_cb_rate",
+      "source": "fred",
+      "series_id": "ECBDFR",
+      "units": "pct",
+      "frequency": "daily",
+      "notes": "Routed via FRED in v0.1; will move to ECB SDW in v0.2"
+    },
+    "boj_short_rate": {
+      "var_id": "boj_short_rate",
+      "label": "Bank of Japan short-term policy rate",
+      "level": "L1_cb_rate",
+      "source": "fred",
+      "series_id": "IRSTCB01JPM156N",
+      "units": "pct",
+      "frequency": "monthly"
+    },
+    "boe_bank_rate": {
+      "var_id": "boe_bank_rate",
+      "label": "Bank of England Bank Rate",
+      "level": "L1_cb_rate",
+      "source": "fred",
+      "series_id": "IUDSOIA",
+      "units": "pct",
+      "frequency": "daily"
+    },
+
+    "us_10y_yield": {
+      "var_id": "us_10y_yield",
+      "label": "US 10Y Treasury constant maturity yield",
+      "level": "L2_asset_observation",
+      "source": "fred",
+      "series_id": "DGS10",
+      "units": "pct",
+      "frequency": "daily"
+    },
+    "us_2y_yield": {
+      "var_id": "us_2y_yield",
+      "label": "US 2Y Treasury constant maturity yield",
+      "level": "L2_asset_observation",
+      "source": "fred",
+      "series_id": "DGS2",
+      "units": "pct",
+      "frequency": "daily"
+    },
+    "us_30y_yield": {
+      "var_id": "us_30y_yield",
+      "label": "US 30Y Treasury yield",
+      "level": "L2_asset_observation",
+      "source": "fred",
+      "series_id": "DGS30",
+      "units": "pct",
+      "frequency": "daily"
+    },
+    "de_10y_yield": {
+      "var_id": "de_10y_yield",
+      "label": "Germany 10Y Bund yield",
+      "level": "L2_asset_observation",
+      "source": "fred",
+      "series_id": "IRLTLT01DEM156N",
+      "units": "pct",
+      "frequency": "monthly",
+      "notes": "Monthly via FRED/OECD; daily Bund yield needs ECB SDW in v0.2"
+    },
+    "jp_10y_yield": {
+      "var_id": "jp_10y_yield",
+      "label": "Japan 10Y JGB yield",
+      "level": "L2_asset_observation",
+      "source": "fred",
+      "series_id": "IRLTLT01JPM156N",
+      "units": "pct",
+      "frequency": "monthly"
+    },
+
+    "dxy_index": {
+      "var_id": "dxy_index",
+      "label": "USD broad trade-weighted index (FRED)",
+      "level": "L2_asset_observation",
+      "source": "fred",
+      "series_id": "DTWEXBGS",
+      "units": "index",
+      "frequency": "daily"
+    },
+    "usdjpy_spot": {
+      "var_id": "usdjpy_spot",
+      "label": "USD/JPY spot (FRED daily noon)",
+      "level": "L2_asset_observation",
+      "source": "fred",
+      "series_id": "DEXJPUS",
+      "units": "rate",
+      "frequency": "daily"
+    },
+    "eurusd_spot": {
+      "var_id": "eurusd_spot",
+      "label": "EUR/USD spot (FRED, USD per EUR)",
+      "level": "L2_asset_observation",
+      "source": "fred",
+      "series_id": "DEXUSEU",
+      "units": "rate",
+      "frequency": "daily"
+    },
+    "usdcnh_spot": {
+      "var_id": "usdcnh_spot",
+      "label": "USD/CNH spot (Yahoo)",
+      "level": "L2_asset_observation",
+      "source": "yahoo",
+      "series_id": "CNH=X",
+      "units": "rate",
+      "frequency": "daily"
+    },
+
+    "xau_usd_spot": {
+      "var_id": "xau_usd_spot",
+      "label": "Gold spot (USD/oz, COMEX continuous futures, Yahoo GC=F)",
+      "level": "L2_asset_observation",
+      "source": "yahoo",
+      "series_id": "GC=F",
+      "units": "per_oz_usd",
+      "frequency": "daily",
+      "notes": "FRED's GOLDAMGBD228NLBM was discontinued; Yahoo futures is the cleanest free daily series"
+    },
+    "wti_crude": {
+      "var_id": "wti_crude",
+      "label": "WTI crude oil spot (Cushing)",
+      "level": "L2_asset_observation",
+      "source": "fred",
+      "series_id": "DCOILWTICO",
+      "units": "per_bbl_usd",
+      "frequency": "daily"
+    },
+    "brent_crude": {
+      "var_id": "brent_crude",
+      "label": "Brent crude oil spot",
+      "level": "L2_asset_observation",
+      "source": "fred",
+      "series_id": "DCOILBRENTEU",
+      "units": "per_bbl_usd",
+      "frequency": "daily"
+    },
+    "copper_lme": {
+      "var_id": "copper_lme",
+      "label": "LME copper spot, USD/MT",
+      "level": "L2_asset_observation",
+      "source": "fred",
+      "series_id": "PCOPPUSDM",
+      "units": "per_mt_usd",
+      "frequency": "monthly"
+    },
+    "btc_usd": {
+      "var_id": "btc_usd",
+      "label": "Bitcoin / USD (Yahoo)",
+      "level": "L2_asset_observation",
+      "source": "yahoo",
+      "series_id": "BTC-USD",
+      "units": "per_btc_usd",
+      "frequency": "daily"
+    },
+    "xau_btc_corr_60d": {
+      "var_id": "xau_btc_corr_60d",
+      "label": "60-day rolling correlation, XAU vs BTC daily returns",
+      "level": "L0_exogenous",
+      "source": "yahoo",
+      "series_id": "xau_btc_corr",
+      "transform": "60d_corr",
+      "units": "corr",
+      "frequency": "daily",
+      "notes": "Derived; needs both gold and BTC daily series"
+    },
+
+    "us_nfci": {
+      "var_id": "us_nfci",
+      "label": "Chicago Fed National Financial Conditions Index",
+      "level": "L0_exogenous",
+      "source": "fred",
+      "series_id": "NFCI",
+      "units": "index",
+      "frequency": "weekly",
+      "notes": "Macroprudential composite (leverage+risk pricing+vol). 0=avg; >0 tighter, <0 looser/risk building. Weekly since 1971."
+    },
+    "vix_index": {
+      "var_id": "vix_index",
+      "label": "CBOE Volatility Index (VIX), close",
+      "level": "L2_asset_observation",
+      "source": "fred",
+      "series_id": "VIXCLS",
+      "units": "index",
+      "frequency": "daily",
+      "notes": "Forward-looking equity vol; the standard 'abnormally low vol' gauge. Daily since 1990."
+    },
+    "us_potential_gdp": {
+      "var_id": "us_potential_gdp",
+      "label": "CBO Real Potential GDP",
+      "level": "L0_exogenous",
+      "source": "fred",
+      "series_id": "GDPPOT",
+      "units": "bn_usd",
+      "frequency": "quarterly",
+      "notes": "Chained 2017 $bn. Output gap = (real GDP - potential)/potential."
+    },
+    "us_nairu": {
+      "var_id": "us_nairu",
+      "label": "CBO Natural Rate of Unemployment (NAIRU), long-term",
+      "level": "L0_exogenous",
+      "source": "fred",
+      "series_id": "NROU",
+      "units": "pct",
+      "frequency": "quarterly",
+      "notes": "Unemployment gap = U3 - NAIRU (structural vs cyclical)."
+    },
+    "us_labor_participation": {
+      "var_id": "us_labor_participation",
+      "label": "US Labor Force Participation Rate",
+      "level": "L0_exogenous",
+      "source": "fred",
+      "series_id": "CIVPART",
+      "units": "pct",
+      "frequency": "monthly",
+      "notes": "Trend decline = early signal of falling potential growth. Monthly since 1948."
+    },
+
+    "us_hy_oas": {
+      "var_id": "us_hy_oas",
+      "label": "ICE BofA US High Yield Index Option-Adjusted Spread",
+      "level": "L2_asset_observation",
+      "source": "fred",
+      "series_id": "BAMLH0A0HYM2",
+      "units": "pct",
+      "frequency": "daily",
+      "notes": "DEGRADED: FRED free now serves ICE BofA only last ~3y (observation_start=2023-05-16, ICE licensing wave like SP500). LIVE-MONITORING ONLY — NOT usable for 2008/2018/2020 historical backtest. For historical credit-stress use us_baa_10y_spread."
+    },
+    "us_ig_oas": {
+      "var_id": "us_ig_oas",
+      "label": "ICE BofA US Corporate (Investment Grade) OAS",
+      "level": "L2_asset_observation",
+      "source": "fred",
+      "series_id": "BAMLC0A0CM",
+      "units": "pct",
+      "frequency": "daily",
+      "notes": "DEGRADED: FRED free only last ~3y (2023-05-16+, ICE licensing). LIVE-ONLY. Historical quality-spread proxy: us_aaa_10y_spread."
+    },
+    "us_baa_10y_spread": {
+      "var_id": "us_baa_10y_spread",
+      "label": "Moody's Baa Corporate Bond Yield minus 10Y Treasury",
+      "level": "L2_asset_observation",
+      "source": "fred",
+      "series_id": "BAA10Y",
+      "units": "pct",
+      "frequency": "daily",
+      "notes": "Long-history credit-risk premium (risk/HY-end proxy). Daily since 1986 — covers all 考法F anchors. Free Moody's substitute for the FRED-truncated us_hy_oas; Baa!=HY exactly, standard accessible proxy. Hindcast to confirm mapping."
+    },
+    "us_aaa_10y_spread": {
+      "var_id": "us_aaa_10y_spread",
+      "label": "Moody's Aaa Corporate Bond Yield minus 10Y Treasury",
+      "level": "L2_asset_observation",
+      "source": "fred",
+      "series_id": "AAA10Y",
+      "units": "pct",
+      "frequency": "daily",
+      "notes": "Long-history high-grade spread (quality/IG-end proxy). Daily since 1983. Baa-Aaa quality spread = us_baa_10y_spread - us_aaa_10y_spread (Hindcast computes)."
+    },
+    "us_private_credit_to_gdp": {
+      "var_id": "us_private_credit_to_gdp",
+      "label": "BIS Credit to US Private Non-Financial Sector / GDP",
+      "level": "L0_exogenous",
+      "source": "fred",
+      "series_id": "QUSPAM770A",
+      "units": "pct",
+      "frequency": "quarterly",
+      "notes": "Credit-to-GDP; Hindcast computes HP gap (BIS/Minsky classic early-warning)."
+    },
+    "us_tfp": {
+      "var_id": "us_tfp",
+      "label": "Total Factor Productivity at Constant National Prices, US (PWT)",
+      "level": "L0_exogenous",
+      "source": "fred",
+      "series_id": "RTFPNAUSA632NRUG",
+      "units": "index",
+      "frequency": "annual",
+      "notes": "DEGRADED fallback: preferred source is Fernald SF Fed quarterly utilization-adjusted TFP (xlsx, not an API). This PWT annual proxy lags (~ends 2019). Hindcast may further degrade to GDP-trend proxy."
+    },
+    "us_private_investment_pct_gdp": {
+      "var_id": "us_private_investment_pct_gdp",
+      "label": "Gross Private Domestic Investment, share of GDP",
+      "level": "L0_exogenous",
+      "source": "fred",
+      "series_id": "A008RE1Q156NBEA",
+      "units": "pct",
+      "frequency": "quarterly",
+      "notes": "Capital-deepening proxy (P3, non-blocking)."
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "content": "(1) lsof -nP -iTCP:8002 -sTCP:LISTEN 和 :8001 各查进程; (2) 没起按命令拉起; (3) 跑前进程内 rag.retrieve_evidence(...) 看 supports 非空 + 打印 'GraphRAGClient connected'; (4) backtest 输出若无 connected 行 = 静默降级了, 结果作废. 启动命令记得 NO_PROXY='*' / --noproxy '*'.",
+  "context": "2026-05-18 :8001 CausalRAG 连不上时静默降级成 offline only-DAG, 看着 RAG-on 实则废. 系统代理把 localhost 拦截返 502, 裸 curl :8001 看着'像在'. 花多步才定位.",
+  "createdDate": "2026-05-25",
+  "id": "L-001",
+  "lastValidated": "2026-05-25",
+  "reinforcements": 0,
+  "source": "postmortem",
+  "status": "active",
+  "supersedes": null,
+  "tags": [
+    "hindcast",
+    "rag",
+    "operational"
+  ],
+  "title": "RAG-on 前必须进程内验 connected,不能只信裸 curl",
+  "updatedDate": "2026-05-25"
+}

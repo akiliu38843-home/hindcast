@@ -1,0 +1,70 @@
+# Hindcast-鉴往 .gitignore — 2026-06-01
+# 注意: .gitignore 不支持行内注释,所有 # 必须单独成行
+
+# === 机密 (绝对不能进 git) ===
+*.env
+*.env.*
+!.env.example
+!.env.example.*
+.envrc
+
+# === Python ===
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# === Node ===
+node_modules/
+dist/
+build/
+.next/
+*.tsbuildinfo
+
+# === RAG 重型数据 (可重新拉) ===
+# 用 ** 广撒网, 任何深度的 cache/raw/indices 都 ignore
+**/cache/
+**/raw/
+**/indices/
+**/output/
+**/corpus/
+04-graphrag-build/logs/
+
+# === hindcast 主项目数据 ===
+hindcast/cache/
+hindcast/output/
+hindcast/data/*.parquet
+hindcast/data/*.csv
+hindcast/*.db
+hindcast/*.sqlite*
+
+# === Notebook ===
+.ipynb_checkpoints/
+
+# === 系统 / 编辑器 ===
+.DS_Store
+.vscode/*
+!.vscode/settings.json.example
+.idea/
+*.swp
+*.swo
+
+# === 日志 ===
+*.log
+logs/
+
+# === 临时 ===
+tmp/
+*.tmp
+*.bak
+.tmp/
+
+# === Claude / 本地工具 ===
+.claude/settings.local.json
+.story/

@@ -1,0 +1,18 @@
+{
+  "content": "判得了 CPI 承重 N<15 即'功效不足→悬置', 翻盘率再好也不 GO. B2 规矩: 333 层 N≈112 可达标但 50 点账本 CPI 子集大概率<15 — 独立悬置, 不随 333 解挂. 别误判'等 #1 过线 #5/#6 就能用'. 根因是小 N 功效不足, 非污染.",
+  "context": "2026-05-19 预注册补遗锁定. 红队 R3 + 17-ADR §5c.5 '小 N 撑不起验证'. 跑 #1 前冻结的纪律.",
+  "createdDate": "2026-05-25",
+  "id": "L-002",
+  "lastValidated": "2026-05-25",
+  "reinforcements": 0,
+  "source": "postmortem",
+  "status": "active",
+  "supersedes": null,
+  "tags": [
+    "hindcast",
+    "preregistered",
+    "statistics"
+  ],
+  "title": "50 点账本/我们理论 OOS / 决定性负面 — 即便 #1 GO 仍不解挂(小 N 功效不足)",
+  "updatedDate": "2026-05-25"
+}

@@ -1,0 +1,73 @@
+{
+  "_comment": "Entity normalization rules. Run with: ./venv/bin/python -m graphrag_local.normalize --all",
+  "_version": 1,
+  "persons": {
+    "Milton Friedman": ["M. Friedman", "Friedman, Milton", "M Friedman"],
+    "Robert Lucas": ["Robert E. Lucas", "R. Lucas", "R.E. Lucas", "Lucas"],
+    "George Stigler": ["George J. Stigler", "G. Stigler", "Stigler"],
+    "Carl Menger": ["Menger", "C. Menger"],
+    "Ludwig von Mises": ["Mises", "L. Mises", "L. von Mises", "von Mises", "Ludwig Mises"],
+    "Friedrich Hayek": [
+      "Hayek",
+      "F. Hayek",
+      "F.A. Hayek",
+      "F. A. Hayek",
+      "Friedrich A. Hayek",
+      "Friedrich A. von Hayek",
+      "F.A. von Hayek"
+    ],
+    "Murray Rothbard": ["Murray N. Rothbard", "M. Rothbard", "Rothbard", "M.N. Rothbard"],
+    "John Maynard Keynes": ["Keynes", "J.M. Keynes", "J. M. Keynes", "John M. Keynes"],
+    "Hyman Minsky": ["Minsky", "H. Minsky", "H.P. Minsky"],
+    "Paul Krugman": ["Krugman", "P. Krugman"],
+    "Stephanie Kelton": ["Kelton"],
+    "L. Randall Wray": ["Wray", "Randall Wray", "L.R. Wray", "L. Wray"],
+    "Eugene Fama": ["Fama", "E. Fama", "E.F. Fama"],
+    "Robert Shiller": ["Shiller", "R. Shiller", "R.J. Shiller"],
+    "Anna Schwartz": ["Schwartz", "A.J. Schwartz", "Anna J. Schwartz"],
+    "Thomas Sargent": ["Sargent", "T. Sargent", "T.J. Sargent"],
+    "Joseph Schumpeter": ["Schumpeter", "J. Schumpeter", "J.A. Schumpeter"],
+    "John Stuart Mill": ["J.S. Mill", "Mill", "J. S. Mill"],
+    "Karl Marx": ["Marx", "K. Marx"],
+    "Friedrich Engels": ["Engels", "F. Engels"]
+  },
+  "concepts": {
+    "Austrian Business Cycle Theory": ["ABCT", "Austrian business cycle theory", "abct", "Austrian theory of the business cycle"],
+    "Efficient Market Hypothesis": ["EMH", "efficient markets hypothesis", "efficient market hypothesis"],
+    "Modern Monetary Theory": ["MMT", "modern monetary theory"],
+    "Quantity Theory of Money": ["QTM", "quantity theory", "quantity theory of money"],
+    "Natural Rate Hypothesis": [
+      "natural-rate hypothesis",
+      "natural rate hypothesis",
+      "natural-rate-hypothesis",
+      "Natural Rate of Unemployment Hypothesis"
+    ],
+    "Phillips Curve": ["phillips curve", "Phillips' curve", "phillips-curve", "Phillips curve hypothesis"],
+    "Lucas Critique": ["lucas critique", "Lucas's critique"],
+    "Liquidity Trap": ["liquidity trap"],
+    "Animal Spirits": ["animal spirits"],
+    "Sound Money": ["sound money"],
+    "Gold Standard": ["gold standard", "Classical or orthodox gold standard"],
+    "Central Bank Independence": ["CBI", "central bank independence", "Fed independence"],
+    "Quantitative Easing": ["QE", "qe", "quantitative easing"],
+    "Money Supply": ["M2", "M1", "M2 money supply", "money stock"],
+    "Public Debt": ["public debt", "national debt", "government debt", "debt-to-GDP"],
+    "Fiscal Deficit": ["fiscal deficit", "budget deficit", "government deficit"]
+  },
+  "_stopword_concepts": [
+    "money", "bank", "policy", "value", "wages", "wage", "boom", "slump",
+    "force", "life", "ends", "means", "economy", "market",
+    "demand", "supply", "income", "saving", "investment", "consumption",
+    "production", "growth", "stability", "crisis", "recession",
+    "inflation", "unemployment", "interest", "credit"
+  ],
+  "_stopword_persons": [
+    "bank", "government", "geist", "marx", "comte", "tsar", "young"
+  ],
+  "_drop_name_patterns": [
+    "^\\d{4}s?$",
+    "^\\d{1,3}$",
+    "^[a-z]{1,2}$",
+    "^[A-Z]{1,2}$"
+  ]
+}

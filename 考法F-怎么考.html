@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>考法 F · 这道题到底怎么考</title>
+<style>
+  :root{
+    --bg:#fbfbfd; --card:#fff; --ink:#1a1a1f; --muted:#6b7280; --line:#e9e9ee;
+    --ok:#0a7d3b; --ok-bg:#e9f6ee; --bad:#b42318; --bad-bg:#fdeceb;
+    --warn:#9a6700; --warn-bg:#fdf6e3; --accent:#3b5bdb; --mono:"SF Mono",ui-monospace,Menlo,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;
+       -webkit-font-smoothing:antialiased;padding:48px 32px 80px}
+  .wrap{max-width:1000px;margin:0 auto}
+  h1{font-size:24px;font-weight:650;letter-spacing:-.02em}
+  .sub{color:var(--muted);font-size:13.5px;margin-top:6px}
+  h2{font-size:14px;font-weight:600;margin:42px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  .lead{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin-top:26px;font-size:15px}
+  .lead b{color:var(--accent)}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-top:14px}
+  .step .n{display:inline-block;width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%;
+           background:var(--accent);color:#fff;font-weight:700;font-size:13px;margin-right:10px}
+  .step .h{font-weight:650;font-size:15px}
+  .step .b{font-size:14px;color:#333;margin-top:8px}
+  .step .an{font-size:13px;color:var(--muted);margin-top:8px;font-style:italic}
+  .gloss{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .g{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:15px 17px}
+  .g .term{font-weight:650;font-size:14px;margin-bottom:5px}
+  .g .exp{font-size:13.5px;color:#444}
+  .g .an{font-size:12.5px;color:var(--muted);margin-top:8px;font-style:italic}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);
+        border-radius:12px;overflow:hidden;font-size:14px;margin-top:6px}
+  th,td{text-align:left;padding:12px 15px;border-bottom:1px solid var(--line)}
+  th{font-size:12px;color:var(--muted);font-weight:600;background:#fafafc}
+  tr:last-child td{border-bottom:0}
+  td.num{font:600 14px/1 var(--mono);text-align:center}
+  .pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:20px;white-space:nowrap}
+  .p-ok{color:var(--ok);background:var(--ok-bg)} .p-bad{color:var(--bad);background:var(--bad-bg)}
+  .p-warn{color:var(--warn);background:var(--warn-bg)}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin-top:14px}
+  .panel.warnb{background:var(--warn-bg);border-color:#f0e2b8}
+  .panel.okb{background:var(--ok-bg);border-color:#bfe3cd}
+  .panel li{margin:8px 0 8px 18px;font-size:13.5px}
+  .panel.warnb b{color:var(--warn)} .panel.okb b{color:var(--ok)}
+  .ex{background:#f4f6fd;border:1px solid #d5def6;border-radius:10px;padding:16px 20px;margin-top:14px;font-size:14px}
+  .ex b{color:var(--accent)}
+  .tl{margin:14px 0 0 8px;padding-left:24px;border-left:2px solid var(--line)}
+  .tl .ev{position:relative;padding:0 0 16px}
+  .tl .ev::before{content:"";position:absolute;left:-31px;top:3px;width:10px;height:10px;border-radius:50%;background:var(--card);border:2px solid var(--ok)}
+  .tl .ev.now::before{border-color:var(--accent);background:var(--accent)}
+  .tl .ev.wait::before{border-color:var(--muted)}
+  .tl .t{font-weight:600;font-size:14px} .tl .d{color:#555;font-size:13px;margin-top:2px}
+  .foot{color:var(--muted);font-size:12.5px;margin-top:40px;text-align:center;line-height:1.7}
+  @media(max-width:740px){.gloss{grid-template-columns:1fr}body{padding:28px 16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>考法 F · 这道题到底怎么考</h1>
+  <div class="sub">「平稳期·结构-审慎」agent 的诚实考场 &nbsp;·&nbsp; 2026-05-16 &nbsp;·&nbsp; 零 LLM 成本</div>
+
+  <div class="panel" style="background:#e9f2fd;border:1px solid #c4d8f3;margin-top:24px">
+    <div style="font-weight:700;font-size:15px;color:#1f4e9a;margin-bottom:8px">📌 范围说明（先看这个，别误会）</div>
+    <div style="font-size:14px">
+      <b>产品整体仍然预测涨跌（方向）</b>—— 在<b>有大势 / 危机 / 强趋势</b>时，由 4 学派给方向，
+      这是咨询的核心参考价值（17-ADR 已实证：真有大行情时方向有 64–77% 力）。<br>
+      <b>本页只讲【平稳期】这一档</b>：方向本就测不准（Meese-Rogoff 之谜），
+      所以这一档<b>诚实降级为"只预测会不会有大异动、不猜方向"</b> —— 这仍然能让投资者据以"避险/缓进场"，
+      <b>有参考价值</b>；它不替代、也不取消有大势时的方向预测。考法 F 就是<b>专门考这一档</b>的。
+    </div>
+  </div>
+
+  <div class="lead">
+    在<b>平稳期这一档</b>，它<b>不要求"猜涨跌"</b>（这一档的短期方向是 Meese-Rogoff 证明做不到的，强猜=停摆钟自欺）；
+    它只要求<b>预测"异动"</b>。所以这道题只考一句话：<br>
+    <b>"这 agent 喊'危险'之后，大事是不是真的比平时更容易发生 —— 而且这话能不能信？"</b><br>
+    （有大势那一档的"方向准不准"，由原来的方向考法 A/D/E 考，不在本页。）
+  </div>
+
+  <h2>第一步 · 先把"大事"和"看多久"定死（事后不许改）</h2>
+  <div class="step">
+    <div class="b">"大事" = 一段时间内价格的<b>峰谷振幅</b>（最高到最低算大跌，最低到最高算大涨）超过下表阈值。
+    这些数字是产品负责人 2026-05-16 拍死的，<b>事后绝不许挪</b>。</div>
+    <table>
+      <tr><th>看多久 H</th><th>美元兑日元（现在就能测）</th><th>股票大盘（RAG 数据到位后切这个）</th></tr>
+      <tr><td class="num">6 个月</td><td class="num">大跌≥7% / 大涨≥7%</td><td class="num">≥15% / ≥15%</td></tr>
+      <tr><td class="num">12 个月</td><td class="num">大跌≥10% / 大涨≥10%</td><td class="num">≥20% / ≥25%</td></tr>
+      <tr><td class="num">24 个月</td><td class="num">大跌≥15% / 大涨≥15%</td><td class="num">≥30% / ≥40%</td></tr>
+    </table>
+    <div class="an">类比：体检前先定好"血压多少算高"。不能等结果出来再挪标准凑一个好看的。</div>
+  </div>
+
+  <h2>第二步 · 每个月问 agent 一次</h2>
+  <div class="step">
+    <div class="b">在历史上每个月的那一天，<b>只用当时及以前能看到的信息</b>（绝不偷看未来），
+    让 agent 给一个数：<b>"未来 H 月内出大事的概率 ≈ b%"</b>。然后翻历史看那 H 个月里到底有没有出大事。</div>
+    <div class="an">类比：让天气预报员在每天早上报"未来一周暴雨概率"，一周后再回头对账。</div>
+  </div>
+
+  <h2>第三步 · 四道防作弊（这就是"具体怎么考"的核心）</h2>
+  <div class="gloss">
+    <div class="g">
+      <div class="term">① 跟"常态基率"比，看提升</div>
+      <div class="exp">平时本来就有 <b>a%</b> 的月份后面会出大事。agent 喊危险的那些月，真出大事的占 <b>b%</b>。
+      <b>提升 = b − a</b>。提升必须明显为正才算有用。</div>
+      <div class="an">天气预报说"会下雨"，得跟"这季节本来就常下雨"比，不能光看它说对没说对。</div>
+    </div>
+    <div class="g">
+      <div class="term">② 两个笨基线垫底</div>
+      <div class="exp">"永远喊危险"（提升必然≡0）和"永远不喊"（≡基率）。
+      真本事必须<b>明显赢过这两个白痴</b>，否则不算技能。</div>
+      <div class="an">一个天天喊"狼来了"的人，偶尔碰上真有狼，不算他有预警能力。</div>
+    </div>
+    <div class="g">
+      <div class="term">③ 概率分 BSS（不只看方向）</div>
+      <div class="exp">它报的是"概率数字"，所以还要考这数字本身准不准。只会机械照报"基率"
+      的，BSS≈0；报得越离谱（如说 90% 结果没事），扣分越狠。</div>
+      <div class="an">医生说"你 90% 没事"结果出事了——这句话本身就该被打低分。</div>
+    </div>
+    <div class="g">
+      <div class="term">④ 非重叠交叉验</div>
+      <div class="exp">相邻月份看的未来窗口会重叠，一次大事会被算进很多个月→虚高。
+      所以再抽一组<b>互不重叠</b>的月份单独复算一遍。</div>
+      <div class="an">同一道题抄 10 遍，不能算你会做 10 道题。</div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:14px">
+    <b>⑤ §4 铁律 · 训练段 / 真考场 时间隔开</b>：所有"多少算异常、阈值定在哪"
+    <b>只许用 2013 年前的数据定</b>；成绩<b>只算 2013 年后</b>那段它没见过的时间。
+    <span class="an">类比：定规矩用的卷子，和真正算分的考试卷，必须是两套；不许拿答案回去改题。</span>
+  </div>
+
+  <h2>第四步 · 判决线</h2>
+  <div class="step">
+    <div class="b">必须<b>同时满足</b>三条才算"真有预警力"：
+    ① 真考场（2013 后）提升显著 &gt; 0 &nbsp;②&nbsp; BSS &gt; 0 &nbsp;③&nbsp; 非重叠复算也 &gt; 0。<br>
+    任何一条不过 → 判 <span class="pill p-bad">FAIL</span>，
+    记下根因，<b>绝不翻符号 / 不在同批数据调阈"补丁过线"</b>（那等于偷看答案、自毁项目唯一资产）。</div>
+  </div>
+
+  <h2>它现在考出来什么（今天的真实自验，零 LLM）</h2>
+  <table>
+    <tr><th>被考对象</th><th>真考场提升 (6/12/24月)</th><th>BSS</th><th>非重叠复算</th><th>判决</th></tr>
+    <tr>
+      <td>笨基线·永远喊危险</td>
+      <td class="num">0 / 0 / 0</td><td class="num">−1.1 ~ −1.5</td><td class="num">0</td>
+      <td><span class="pill p-warn">无技能（设计如此·作对照尺）</span></td>
+    </tr>
+    <tr>
+      <td>纯价格波动率缺口<br><span style="color:var(--muted);font-size:12px">（不等 RAG 的最便宜版）</span></td>
+      <td class="num" style="color:var(--bad)">−24 / −21 / −12 pp</td>
+      <td class="num" style="color:var(--bad)">全负</td>
+      <td class="num" style="color:var(--bad)">−18 / −29 / −33 pp</td>
+      <td><span class="pill p-bad">FAIL · 已诚实钉死 · 不补丁</span></td>
+    </tr>
+    <tr>
+      <td>RAG 脆弱性合成<br><span style="color:var(--muted);font-size:12px">（NFCI/VIX/信用利差/信贷-GDP）</span></td>
+      <td class="num" colspan="3" style="color:var(--muted)">诚实弃权：缺 us_nfci / vix_index / us_hy_oas / us_private_credit_to_gdp</td>
+      <td><span class="pill p-warn">等 RAG P1 · 考场已就绪</span></td>
+    </tr>
+  </table>
+
+  <div class="ex">
+    <b>举个具体例子（真考场 · 看 6 个月 · 美元兑日元）：</b>
+    历史上 142 个决策月，<b>平时本来就有 41%</b> 的月份后面 6 个月内会出 ±7% 大异动。
+    那个"纯价格"方法喊危险的 35 个月里，真出大事的<b>只有 17%</b> ——
+    比平时还<b>低 24 个点</b>。也就是说它不仅没用，还是个<b>反指标</b>。
+    考场如实把它判 FAIL，没有任何粉饰。<br>
+    <span style="color:var(--muted);font-size:13px">附带价值：它在 2013 前的小样本上一度蹦出 +24、+40 的漂亮假数字 ——
+    正说明这种假象会骗人，而 §4 的"真考场只算 2013 后"不会被骗。这反过来证明这条铁律值钱。</span>
+  </div>
+
+  <h2>所以这道题选了"考法 F"——它在整条路里的位置</h2>
+  <div class="tl">
+    <div class="ev ok"><div class="t">A 接线 ✓</div><div class="d">连续回测能逐学派+真值落盘（零成本验过）</div></div>
+    <div class="ev ok"><div class="t">2 月真实烟囱测试 ✓</div><div class="d">管道真数据跑通；发现平稳期 4 学派全 flat</div></div>
+    <div class="ev ok"><div class="t">纯价格捷径 → 诚实证伪 ✓</div><div class="d">最便宜版无效且反指标；证明 RAG 数据是必需不是加分</div></div>
+    <div class="ev now"><div class="t">考法 F 考场建成并自验 ✓（本页讲的就是它）</div><div class="d">公正考官就位：笨基线/已证伪法都被正确钉死；预测端可插拔</div></div>
+    <div class="ev wait"><div class="t">等 RAG P1 五条数据</div><div class="d">NFCI / VIXCLS / GDPPOT / NROU / CIVPART（RAG 侧并行中）</div></div>
+    <div class="ev wait"><div class="t">数据到 → 实装约 20 行 z 合成 → 当场真章</div><div class="d">用真正的脆弱性变量过这道考法 F，见有没有真预警力</div></div>
+  </div>
+
+  <div class="panel warnb">
+    <b>⚠️ 诚实边界（不夸大）</b>
+    <ul>
+      <li>目前只在<b>单一标的 USD/JPY</b> 上考；股票大盘那套要等 RAG 的 Wilshire 指数</li>
+      <li>前瞻窗天然重叠 → 显著性会被高估；已用<b>非重叠子样本复算</b>作交叉验，未掩盖</li>
+      <li>有效样本 N 偏小 → 结论只作<b>"有没有技能"的方向性判断</b>，不是可拿去交易的精确概率</li>
+      <li>RAG 合成的最终组合逻辑<b>有意没写</b> —— 数据还不存在，现在写"声称能用"的代码=不可验证的臆测，
+          违背诚实纪律。等数据真到，<b>连真数据一起当场写并验</b>，绝不留"看着能跑、从没被真考过"的自欺</li>
+    </ul>
+  </div>
+
+  <div class="foot">
+    沉淀：17-ADR §5c.2（纯价格证伪）/ §5c.3（考法 F 建成自验）&nbsp;·&nbsp;
+    代码：<span style="font-family:var(--mono)">hindcast kaofa-f --predictor {all|never|always|proxy|rag}</span><br>
+    诚实优先于过线 —— 失败也照实记根因，不补丁。
+  </div>
+
+</div>
+</body>
+</html>

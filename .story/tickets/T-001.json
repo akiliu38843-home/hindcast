@@ -1,0 +1,12 @@
+{
+  "blockedBy": [],
+  "completedDate": null,
+  "createdDate": "2026-05-25",
+  "description": "3 步: (1) 读 ~/Desktop/Hindcast-鉴往/HINDCAST_TO_RAG_REPLY_2026-05-21_EVALSET_V1_1_CONCEPT_EN_DELIVERED.md; (2) 修 04-graphrag-build/scripts/score_canon_recall.py 优先用 concept_en 字段 fallback concept; (3) 重跑 8 anchor 出 v2 报告 v1→v2 对比, 落 RAG_TO_HINDCAST_REPLY_2026-05-22_CANON_RECALL_REPORT_V2.md. v1 数字: Ostrom 0.49/A-R 0.17/North 0.01/Olson 0.00/Dixit 0.01 — 中英语错配导致 token Jaccard≈0.",
+  "id": "T-001",
+  "order": 10,
+  "phase": "p0",
+  "status": "open",
+  "title": "canon_recall v2 重跑(球在 RAG 侧, 5-22 起)",
+  "type": "task"
+}

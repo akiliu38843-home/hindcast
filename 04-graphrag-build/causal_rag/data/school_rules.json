@@ -1,0 +1,12 @@
+{
+  "_comment": "Tunable thresholds for CausalRAG hard/soft constraints. Adjust during W3 ground-truth backtest until steady-state hit ≥ 60%.",
+  "temporal_tau": 0.5,
+  "soft_weights": {
+    "s1": 0.4,
+    "s2": 0.3,
+    "s3": 0.2,
+    "s4": 0.1
+  },
+  "forced_min_starred": 2,
+  "forced_min_contradicts": 1
+}

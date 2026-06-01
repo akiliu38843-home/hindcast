@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+/* ── Light · 北美金融风（Wealthfront/Stripe 取向）：白底 ink/navy、大留白、
+   发丝描边、克制阴影、强字阶、tabular 数字。 ── */
+:root {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "PingFang SC", "Helvetica Neue", sans-serif;
+  --ink: #0a2540; /* 深 navy 标题 */
+  --body: #3c4a5e; /* 正文 */
+  --muted: #6b7a90; /* 次要 */
+  --accent: #1a56db; /* 信任蓝 */
+  --line: #e6e9ef; /* 发丝线 */
+  --surface: #ffffff;
+  --bg: #fbfcfe;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* 金融感：数字一律等宽对齐 */
+.hc-num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* 卡片：白面 + 发丝描边 + 极克制阴影 */
+.hc-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow:
+    0 1px 2px rgba(10, 37, 64, 0.04),
+    0 1px 1px rgba(10, 37, 64, 0.03);
+}
+
+/* 区段小标：大写字距，金融报告感 */
+.hc-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hc-ink {
+  color: var(--ink);
+}
+.hc-muted {
+  color: var(--muted);
+}
+.hc-accent {
+  color: var(--accent);
+}
+
+/* 主按钮：深 navy 实心 */
+.hc-btn {
+  background: var(--ink);
+  color: #fff;
+  border-radius: 11px;
+  font-weight: 600;
+  transition:
+    background 0.15s,
+    opacity 0.15s;
+}
+.hc-btn:hover:not(:disabled) {
+  background: #133a63;
+}
+.hc-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* 次按钮 / 轮廓 */
+.hc-btn-ghost {
+  border: 1px solid var(--line);
+  color: var(--body);
+  border-radius: 10px;
+  transition:
+    border-color 0.15s,
+    color 0.15s;
+}
+.hc-btn-ghost:hover {
+  border-color: #b9c2d0;
+  color: var(--ink);
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+select.hc-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7a90' d='M2.5 4.5L6 8l3.5-3.5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  padding-right: 2.4rem;
+}
+
+details.hc > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details.hc > summary::-webkit-details-marker {
+  display: none;
+}

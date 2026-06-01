@@ -1,0 +1,21 @@
+{
+  "blockers": [
+    {
+      "cleared": false,
+      "clearedDate": null,
+      "createdDate": "2026-05-25",
+      "name": "FRED 真 vintage (ALFRED) 未接,#5/#6 账本锁住",
+      "note": "factual_rag :8002 /state/asof 返修订值非当时发布值 = 值前视. #1 翻盘 67.9% NO-GO. #2 阶段 1+2 已建成自证(单向墙+AST证+加法零风险),A+C 锁下未授权接 live. 接通才能解 #5/#6 账本回灌. CPI ALFRED 最早 1972-07. 但即便 #1 GO, 50 点账本层 CPI 子集大概率<15 仍单独悬置(功效不足非污染)."
+    }
+  ],
+  "date": "2026-05-25",
+  "phases": [
+    {
+      "description": "Initial project setup.",
+      "id": "p0",
+      "label": "PHASE 0",
+      "name": "Setup"
+    }
+  ],
+  "title": "Hindcast-鉴往"
+}

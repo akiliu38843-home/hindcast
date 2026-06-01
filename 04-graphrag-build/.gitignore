@@ -1,0 +1,5 @@
+factual_rag/.env
+factual_rag/cache/
+**/__pycache__/
+.pytest_cache/
+*.pyc

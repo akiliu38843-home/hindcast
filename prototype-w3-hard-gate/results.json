@@ -1,0 +1,266 @@
+[
+  {
+    "as_of": "2008-09-14",
+    "label": "2008 Lehman (pre)",
+    "r1_verdicts": [
+      {
+        "school": "Fama-Lucas-Sargent",
+        "verdict": {
+          "T+5": {
+            "dir": "up",
+            "range_pct": [
+              0.5,
+              4.0
+            ]
+          },
+          "T+20": {
+            "dir": "up",
+            "range_pct": [
+              2.0,
+              8.0
+            ]
+          }
+        },
+        "top_signals": [
+          "B1",
+          "C2",
+          "A1"
+        ],
+        "historical_precedents": [
+          "1971_Nixon_Gold_Anchor_Shock",
+          "2008_Lehman_Contagion"
+        ],
+        "reasoning": "B1 已高位、C2 处于偏高区间，说明系统性与地缘/金融尾部风险已开始进入黄金定价，但在 2008-09-14 这个时点，Lehman 冲击尚未完全扩散，仍有一段短期 re-pricing。A1 仍显示美元体系主导，意味着黄金不会是单边爆炸式上行，但在避险需求与信用收缩预期下，T+5 到 T+20 更可能温和上行而非下跌或横盘。",
+        "confidence": 0.66
+      },
+      {
+        "school": "Austrian School",
+        "verdict": {
+          "T+5": {
+            "dir": "up",
+            "range_pct": [
+              1.5,
+              6.5
+            ]
+          },
+          "T+20": {
+            "dir": "up",
+            "range_pct": [
+              4.0,
+              14.0
+            ]
+          }
+        },
+        "top_signals": [
+          "B1",
+          "A2",
+          "A1"
+        ],
+        "historical_precedents": [
+          "2008 Lehman collapse / global QE onset",
+          "1971 Nixon shock / dollar de-anchoring"
+        ],
+        "reasoning": "美元仍占主导但已处于高脆弱状态，而美联储资产规模尚小、CBI 极高，意味着一旦危机爆发只能继续用信用扩张与流动性救市，典型地扭曲资本结构并推升黄金的货币对冲需求。A1 仍高但 A2 将进入快速上行通道，叠加高财政与债务压力，法币信用受损的边际变化将快于去美元化本身，故 XAU/USD 在 T+5 先行上冲、T+20 进一步延续趋势。",
+        "confidence": 0.86
+      },
+      {
+        "school": "monetarist",
+        "verdict": {
+          "T+5": {
+            "dir": "down",
+            "range_pct": [
+              -4.0,
+              1.0
+            ]
+          },
+          "T+20": {
+            "dir": "up",
+            "range_pct": [
+              1.5,
+              8.0
+            ]
+          }
+        },
+        "top_signals": [
+          "A2",
+          "B1",
+          "D1"
+        ],
+        "historical_precedents": [
+          "Lehman Brothers collapse (2008)",
+          "2008-2009 Fed balance-sheet expansion"
+        ],
+        "reasoning": "当前 A2 仍然很低，说明货币基础扩张尚未充分传导到名义层面；在金融冲击初期，美元流动性紧张往往先压制黄金。若危机迅速升级并迫使美联储扩大资产负债表，随后货币宽松预期会推动 XAU/USD 在 T+20 转强。",
+        "confidence": 0.72
+      },
+      {
+        "school": "Keynesian/MMT",
+        "verdict": {
+          "T+5": {
+            "dir": "up",
+            "range_pct": [
+              1.5,
+              5.0
+            ]
+          },
+          "T+20": {
+            "dir": "up",
+            "range_pct": [
+              5.0,
+              14.0
+            ]
+          }
+        },
+        "top_signals": [
+          "B1",
+          "C2",
+          "B2"
+        ],
+        "historical_precedents": [
+          "Lehman Brothers collapse (2008)",
+          "2008-2009 QE1 and fiscal rescue"
+        ],
+        "reasoning": "金融体系已进入典型的流动性陷阱前夜：高 CBI 并不意味着安全，反而意味着一旦恐慌扩散，美联储与财政部会被迫快速转向宽松与救助，压低实际利率并抬升黄金的避险需求。与此同时，财政赤字与公共债务水平并未构成主权货币国的硬约束，真正推动金价的是不确定性与信用收缩，而 C2 的地缘/金融压力也在放大这一过程。",
+        "confidence": 0.79
+      }
+    ],
+    "r1_aggregate": {
+      "T+5": "up",
+      "T+20": "up"
+    },
+    "r2_verdicts": [
+      {
+        "school": "Austrian School",
+        "round2_change": "shift_confidence",
+        "verdict": {
+          "T+5": {
+            "dir": "flat",
+            "range_pct": [
+              -2.5,
+              2.0
+            ]
+          },
+          "T+20": {
+            "dir": "up",
+            "range_pct": [
+              2.0,
+              9.0
+            ]
+          }
+        },
+        "top_signals": [
+          "B1",
+          "C2",
+          "A2"
+        ],
+        "historical_precedents": [
+          "1971 Nixon Shock",
+          "2008 QE1 / Lehman Crisis"
+        ],
+        "reasoning": "我仍然认为法币信用结构在预危机阶段已经开始被侵蚀：B1 高位、C2 偏高，意味着地缘与金融尾部风险正在为黄金重新定价；A1 仍高，说明美元体系尚未失位，但其边际信用在走弱。对手关于 A2 仍然很低的提醒是有价值的——短期美元流动性挤兑可能先压住黄金，因此 T+5 我把方向下调为近乎横盘，但 T+20 仍会转向上行，反映危机扩散后央行/财政救助对法币信用的再损耗。",
+        "confidence": 0.7
+      },
+      {
+        "school": "Monetarist",
+        "round2_change": "stand",
+        "verdict": {
+          "T+5": {
+            "dir": "up",
+            "range_pct": [
+              0.8,
+              3.5
+            ]
+          },
+          "T+20": {
+            "dir": "up",
+            "range_pct": [
+              2.0,
+              7.0
+            ]
+          }
+        },
+        "top_signals": [
+          "B1",
+          "A2",
+          "D1"
+        ],
+        "historical_precedents": [
+          "2008 Lehman collapse / post-crisis dollar-liquidity shock",
+          "1971-80 gold bull market"
+        ],
+        "reasoning": "B1 维持高位、C2 偏高，说明尾部金融风险正在进入黄金定价，但当前 A2 仍低，尚未出现足以支撑剧烈通胀重估的货币扩张。按 MV=PQ 的框架，危机初期更像是货币需求上升与流通速度下滑的组合，因此黄金在 T+5 到 T+20 更可能温和上行，而不是出现失控式重估。对手关于“救市终将推升黄金”的观点我承认会提高中期权重，但在当前快照下它还不足以改变方向判断。",
+        "confidence": 0.71
+      },
+      {
+        "school": "Fama-Lucas-Sargent",
+        "verdict": {
+          "T+5": {
+            "dir": "down",
+            "range_pct": [
+              -3.5,
+              1.0
+            ]
+          },
+          "T+20": {
+            "dir": "up",
+            "range_pct": [
+              2.0,
+              8.0
+            ]
+          }
+        },
+        "top_signals": [
+          "B1",
+          "C2",
+          "A2"
+        ],
+        "historical_precedents": [
+          "2008-Lehman-initial-liquidity-squeeze",
+          "1971-Bretton-Woods-break"
+        ],
+        "reasoning": "对手里最强的修正点是 monetarist 对短期美元流动性挤兑的提醒：在 Lehman 还未完全定价的窗口里，黄金常先被迫卖出以换取美元流动性，因此 T+5 更偏弱而不是继续追涨。中期看，B1 的高 CBI 与 C2 的地缘/金融压力会逐步被市场重新定价，但这类公开信息已大体进入预期，所以 T+20 只给温和上行而非剧烈单边。",
+        "confidence": 0.62,
+        "round2_change": "shift_dir"
+      },
+      {
+        "school": "Keynesian-Minsky-MMT",
+        "verdict": {
+          "T+5": {
+            "dir": "down",
+            "range_pct": [
+              -2.5,
+              1.0
+            ]
+          },
+          "T+20": {
+            "dir": "up",
+            "range_pct": [
+              2.0,
+              9.0
+            ]
+          }
+        },
+        "top_signals": [
+          "B1",
+          "A2",
+          "B2"
+        ],
+        "historical_precedents": [
+          "2008 Lehman collapse / global dollar squeeze",
+          "2008-2009 QE1 and fiscal stabilization"
+        ],
+        "reasoning": "短期内，B1 仍高但 A2 很低，说明系统尚处于美元流动性紧张和去杠杆初期，黄金容易先被现金需求压制。中期看，危机一旦外溢，财政赤字与央行资产扩张会接力托底总需求，并强化对法币信用的再定价，因此 T+20 更偏向上行。对手关于 A2 尚未充分扩张的提醒是对的，但这只会强化我对 T+5 弱势、T+20 反转的判断，而不是改变方向。",
+        "confidence": 0.78,
+        "round2_change": "stand"
+      }
+    ],
+    "r2_aggregate": {
+      "T+5": "down",
+      "T+20": "up"
+    },
+    "aggregate": {
+      "T+5": "down",
+      "T+20": "up"
+    }
+  }
+]

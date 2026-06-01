@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  macOS launchd plist — refresh factual_rag cache daily at 06:00.
+
+  factual_rag's per-variable TTL handles "is this stale?" so a single daily
+  cron run is enough — daily vars (Fed funds, yields, FX) get refreshed,
+  monthly/quarterly vars get refreshed once their cache entry crosses 1 day.
+
+  Install:
+    cp scripts/com.hindcast.factual-refresh.plist ~/Library/LaunchAgents/
+    launchctl load ~/Library/LaunchAgents/com.hindcast.factual-refresh.plist
+
+  Manual run:
+    launchctl start com.hindcast.factual-refresh
+
+  Logs:
+    tail -f logs/factual-refresh.{out,err}.log
+
+  Verify loaded:
+    launchctl list | grep factual
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.hindcast.factual-refresh</string>
+
+  <key>WorkingDirectory</key>
+  <string>/Users/a26976/Desktop/Hindcast-鉴往/04-graphrag-build</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/a26976/Desktop/Hindcast-鉴往/04-graphrag-build/venv/bin/python3</string>
+    <string>-m</string>
+    <string>factual_rag.refresh</string>
+  </array>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>NO_PROXY</key>
+    <string>*</string>
+    <key>PATH</key>
+    <string>/usr/local/bin:/usr/bin:/bin</string>
+  </dict>
+
+  <!-- Daily 06:00 -->
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>6</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+
+  <key>StandardOutPath</key>
+  <string>/Users/a26976/Desktop/Hindcast-鉴往/04-graphrag-build/logs/factual-refresh.out.log</string>
+
+  <key>StandardErrorPath</key>
+  <string>/Users/a26976/Desktop/Hindcast-鉴往/04-graphrag-build/logs/factual-refresh.err.log</string>
+
+  <key>RunAtLoad</key>
+  <false/>
+</dict>
+</plist>

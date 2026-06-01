@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hindcast · 预测准确率报告卡</title>
+<style>
+  :root{
+    --bg:#fbfbfd; --card:#fff; --ink:#1a1a1f; --muted:#6b7280; --line:#e9e9ee;
+    --ok:#0a7d3b; --ok-bg:#e9f6ee; --bad:#b42318; --bad-bg:#fdeceb;
+    --warn:#9a6700; --warn-bg:#fdf6e3; --accent:#3b5bdb; --mono:"SF Mono",ui-monospace,Menlo,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;
+       -webkit-font-smoothing:antialiased;padding:48px 32px 80px}
+  .wrap{max-width:1000px;margin:0 auto}
+  h1{font-size:24px;font-weight:650;letter-spacing:-.02em}
+  .sub{color:var(--muted);font-size:13.5px;margin-top:6px}
+  h2{font-size:14px;font-weight:600;margin:42px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  .lead{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin-top:26px;font-size:15px}
+  .lead b{color:var(--accent)}
+  .gloss{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+  .g{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:15px 17px}
+  .g .term{font-weight:650;font-size:14px;margin-bottom:5px}
+  .g .exp{font-size:13.5px;color:#444}
+  .g .an{font-size:13px;color:var(--muted);margin-top:7px;font-style:italic}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);
+        border-radius:12px;overflow:hidden;font-size:14px}
+  th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line)}
+  th{font-size:12px;color:var(--muted);font-weight:600;background:#fafafc}
+  tr:last-child td{border-bottom:0}
+  td.pct{font:600 16px/1 var(--mono);text-align:right}
+  .bar{position:relative;height:7px;background:var(--line);border-radius:4px;width:110px;display:inline-block;vertical-align:middle;margin-right:10px}
+  .bar>i{position:absolute;left:0;top:0;height:100%;border-radius:4px}
+  .pill{display:inline-block;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:20px;white-space:nowrap}
+  .p-ok{color:var(--ok);background:var(--ok-bg)} .p-bad{color:var(--bad);background:var(--bad-bg)}
+  .p-warn{color:var(--warn);background:var(--warn-bg)}
+  .grp td{font-size:12.5px;color:var(--muted);font-weight:600;background:#fafafc;padding:11px 16px}
+  .tl{margin-left:8px;padding-left:24px;border-left:2px solid var(--line)}
+  .tl .ev{position:relative;padding:0 0 18px}
+  .tl .ev::before{content:"";position:absolute;left:-31px;top:3px;width:10px;height:10px;border-radius:50%;background:var(--card);border:2px solid var(--accent)}
+  .tl .ev.bad::before{border-color:var(--bad)} .tl .ev.ok::before{border-color:var(--ok)}
+  .tl .t{font-weight:600} .tl .d{color:#555;font-size:13.5px;margin-top:3px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 24px}
+  .panel.warnb{background:var(--warn-bg);border-color:#f0e2b8}
+  .panel li{margin:9px 0 9px 18px;font-size:14px}
+  .panel.warnb b{color:var(--warn)}
+  .foot{color:var(--muted);font-size:12.5px;margin-top:40px;text-align:center;line-height:1.7}
+  @media(max-width:740px){.gloss{grid-template-columns:1fr}body{padding:28px 16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Hindcast · 预测准确率报告卡</h1>
+  <div class="sub">「鉴往」金融预测系统 &nbsp;·&nbsp; 截至 2026-05-15</div>
+
+  <div class="panel" style="background:#e9f2fd;border:1px solid #c4d8f3;margin-top:24px;padding:22px 24px">
+    <div style="font-weight:700;font-size:16px;color:#1f4e9a;margin-bottom:8px">
+      📌 产品根本重定义（2026-05-15，17-ADR）：不是预测器，是"经济推理的诚实实验室"
+    </div>
+    <div style="font-size:14.5px;line-height:1.7">
+      经过 5 轮诚实检验确认：作为"预测器"它对散户无可证明价值。<b>于是产品被根本重定义</b>——
+      它不预测市场，而是<b>忠实模拟每个经济学派怎么思考、诚实统计它们各自多准、系统找出它们在哪儿瞎，
+      并在严格"样本外"纪律下把这些洞察拟合成一套自己的分析机制</b>。<br><br>
+      <b>关键转念</b>：这一整天发现的每一个"失败"，在新框架下<b>不是讣告，是产品的第一批研究产出</b>
+      （台账第 1–6 条：学派没有横盘理论 / 单调偏置 / 选择偏差 / regime 事前识别不出…）。
+      之前我称"唯一稳的资产是那套诚实方法论"——现在它从安全气囊<b>升级为发动机</b>。<br>
+      <b>不卖准确率，卖诚实与洞察。</b>下方分数与"失败"请按"研究台账"读，不按"产品成绩单"读。
+      唯一不可妥协的铁律：拟合修正必须<b>样本外验证</b>（调参与验证数据时间隔离），
+      否则就是史上最精致的停摆钟（详见 <code>17-ADR</code>）。
+    </div>
+  </div>
+
+  <div class="lead">
+    我们做了一个系统，让 4 个"经济学派 AI"投票预测一些东西<b>会涨、会跌、还是基本不动</b>
+    （比如金价、美元兑日元、美联储利率…一共 13 个）。<br><br>
+    要检验它准不准，我们让它去"预测"那些<b>已经发生过、结果我们早就知道的历史大事件</b>
+    （1971 美元脱钩黄金、2008 雷曼、2022 俄乌战争…），再数一数它<b>猜对方向的比例</b>。
+    这张报告卡就是结果。
+  </div>
+
+  <h2>先看懂几个词（大白话）</h2>
+  <div class="gloss">
+    <div class="g"><div class="term">准确率</div>
+      <div class="exp">100 次预测里，方向猜对了多少次。</div>
+      <div class="an">就像天气预报员：说会下雨，结果真下了，就算猜对一次。88% = 100 次对 88 次。</div></div>
+    <div class="g"><div class="term">及格线 = 60%</div>
+      <div class="exp">我们规定：一个预测至少要对 60% 以上，才算"这个能用"。低于 60% 就是不及格。</div>
+      <div class="an">瞎猜涨/跌也有约 33–50% 概率，所以 60% 才算真有本事。</div></div>
+    <div class="g"><div class="term">⚠️ 这个数字可能过期了</div>
+      <div class="exp">最近我们升级了系统给 AI 的"说明书"。13 个预测里<b>只有 3 个在升级后重新测过</b>，其余 10 个还挂着升级前的旧分数。</div>
+      <div class="an">像餐厅换了厨师，菜单上还印着旧厨师时代的评分——现在到底几分，其实没人重新尝过。</div></div>
+    <div class="g"><div class="term">如实记录失败</div>
+      <div class="exp">有 2 个预测没及格。我们没有偷偷改参数让它"看起来及格"，而是照实写下来。</div>
+      <div class="an">宁可报告单难看，也不作弊——失败本身也是有用的信息。</div></div>
+    <div class="g"><div class="term">未来 1 周 / 未来 1 个月</div>
+      <div class="exp">预测看多远：约 5 个交易日（≈1 周）和约 20 个交易日（≈1 个月）两档。</div>
+      <div class="an">短期和中期分开打分，因为难度不同。</div></div>
+    <div class="g"><div class="term">为什么有的没分数（—）</div>
+      <div class="exp">少数预测只有"一个结果"（比如美联储这次会不会加息），没有 1 周/1 个月之分。</div>
+      <div class="an">单选题 vs 多选题的区别，不是数据缺失。</div></div>
+  </div>
+
+  <h2>报告卡（13 个预测对象）</h2>
+  <table>
+    <thead><tr><th>预测对象</th><th>未来1周</th><th>未来1个月</th><th style="width:210px">总准确率</th><th>这个数字可信吗？</th></tr></thead>
+    <tbody>
+      <tr class="grp"><td colspan="5">最好预测的（有经济学公式可循）</td></tr>
+      <tr><td>美国 2 年期国债利率</td><td class="pct">100%</td><td class="pct">88%</td>
+          <td><span class="bar"><i style="width:94%;background:var(--ok)"></i></span><span class="pct">94%</span></td>
+          <td><span class="pill p-warn">⚠️ 升级前的旧分</span></td></tr>
+      <tr><td>美联储利率决议</td><td class="pct">—</td><td class="pct">—</td>
+          <td><span class="bar"><i style="width:78%;background:var(--ok)"></i></span><span class="pct">78%</span></td>
+          <td><span class="pill p-warn">⚠️ 升级前的旧分</span></td></tr>
+
+      <tr class="grp"><td colspan="5">中等难度（长期利率 + 大宗商品）</td></tr>
+      <tr><td>美国 10 年期国债利率</td><td class="pct">75%</td><td class="pct">62%</td>
+          <td><span class="bar"><i style="width:81%;background:var(--ok)"></i></span><span class="pct">81%</span></td>
+          <td><span class="pill p-warn">⚠️ 升级前的旧分</span></td></tr>
+      <tr><td>WTI 原油价格</td><td class="pct">—</td><td class="pct">—</td>
+          <td><span class="bar"><i style="width:81%;background:var(--ok)"></i></span><span class="pct">81%</span></td>
+          <td><span class="pill p-warn">⚠️ 升级前的旧分</span></td></tr>
+      <tr><td>伦敦铜价</td><td class="pct">—</td><td class="pct">—</td>
+          <td><span class="bar"><i style="width:69%;background:var(--ok)"></i></span><span class="pct">69%</span></td>
+          <td><span class="pill p-warn">⚠️ 升级前的旧分</span></td></tr>
+
+      <tr class="grp"><td colspan="5">辅助指标（专门帮忙预测"黄金"的中间变量）</td></tr>
+      <tr><td>美国实际利率（TIPS）</td><td class="pct">—</td><td class="pct">—</td>
+          <td><span class="bar"><i style="width:75%;background:var(--ok)"></i></span><span class="pct">75%</span></td>
+          <td><span class="pill p-warn">⚠️ 升级前的旧分</span></td></tr>
+      <tr><td>市场通胀预期（BEI）</td><td class="pct">—</td><td class="pct">—</td>
+          <td><span class="bar"><i style="width:75%;background:var(--ok)"></i></span><span class="pct">75%</span></td>
+          <td><span class="pill p-warn">⚠️ 升级前的旧分</span></td></tr>
+      <tr><td>美元指数（DXY）</td><td class="pct">—</td><td class="pct">—</td>
+          <td><span class="bar"><i style="width:69%;background:var(--ok)"></i></span><span class="pct">69%</span></td>
+          <td><span class="pill p-warn">⚠️ 升级前的旧分</span></td></tr>
+
+      <tr class="grp"><td colspan="5">最终目标：黄金</td></tr>
+      <tr><td>黄金价格（XAU/USD）</td><td class="pct">75%</td><td class="pct">75%</td>
+          <td><span class="bar"><i style="width:75%;background:var(--ok)"></i></span><span class="pct">75%</span></td>
+          <td><span class="pill p-warn">⚠️ 升级前的旧分</span></td></tr>
+
+      <tr class="grp"><td colspan="5">汇率</td></tr>
+      <tr><td>美元兑人民币</td><td class="pct">—</td><td class="pct">—</td>
+          <td><span class="bar"><i style="width:90%;background:var(--ok)"></i></span><span class="pct">90%</span></td>
+          <td><span class="pill p-warn">⚠️ 升级前的旧分</span></td></tr>
+      <tr><td><b>美元兑日元</b><br><span style="font-size:12px;color:var(--muted)">考法A · 9 个大事件</span></td><td class="pct">88%</td><td class="pct">88%</td>
+          <td><span class="bar"><i style="width:88%;background:#d0d0d5"></i></span><span class="pct" style="color:var(--muted)">88%</span></td>
+          <td><span class="pill p-warn">⚠️ 只代表危机反应</span></td></tr>
+      <tr><td><b>美元兑日元</b><br><span style="font-size:12px;color:var(--muted)">考法B · 连续 20 个月</span></td><td class="pct">25%</td><td class="pct">35%</td>
+          <td><span class="bar"><i style="width:30%;background:var(--bad)"></i></span><span class="pct">30%</span></td>
+          <td><span class="pill p-bad">❌ 平时真实水平</span></td></tr>
+      <tr><td>欧元兑美元</td><td class="pct">25%</td><td class="pct">50%</td>
+          <td><span class="bar"><i style="width:38%;background:var(--bad)"></i></span><span class="pct">38%</span></td>
+          <td><span class="pill p-bad">❌ 刚测，没及格</span></td></tr>
+
+      <tr class="grp"><td colspan="5">实验性尝试（结论：此路不通）</td></tr>
+      <tr><td>美债长短期利差（2年 vs 10年）</td><td class="pct">50%</td><td class="pct">38%</td>
+          <td><span class="bar"><i style="width:44%;background:var(--bad)"></i></span><span class="pct">44%</span></td>
+          <td><span class="pill p-bad">❌ 刚测，没及格</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2>📒 学派账本 v1（新产品的第一页真实产出）</h2>
+  <div class="panel">
+    <p style="margin-bottom:10px;font-size:14px">新产品不卖预测准，卖"诚实刻画每个经济学派怎么想、在哪儿瞎"。这是第一页（零 AI 成本，复用已有日志；带事件选择偏差，看相对、别看绝对）：</p>
+    <table>
+      <thead><tr><th>经济学派</th><th>美元兑日元</th><th>欧元兑美元</th><th>系统盲区</th></tr></thead>
+      <tbody>
+      <tr><td>奥地利</td><td class="pct">100%</td><td class="pct">25–50%</td><td>唯一在某标的超过"瞎猜"基线的；从不说"没方向"</td></tr>
+      <tr><td>货币主义</td><td class="pct" style="color:var(--bad)">62%</td><td class="pct" style="color:var(--bad)">25–50%</td><td><b>每一项都≤瞎猜基线 = 零独立价值</b></td></tr>
+      <tr><td>凯恩斯</td><td class="pct">75%</td><td class="pct" style="color:var(--bad)">25–50%</td><td>每项≤基线；从不说"没方向"</td></tr>
+      <tr><td>理性预期</td><td class="pct" style="color:var(--bad)">62%</td><td class="pct">50%</td><td>多数≤基线</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:10px;font-size:13.5px">
+      <b>研究结论(台账7–9条)</b>：① 奥地利疑似有真信号(但被选择偏差+补丁污染,只作相对线索)；
+      ② <b>货币主义/凯恩斯是最该修的——对"瞎猜"零改进</b>；③ 欧元上四派全单调"跌"崩溃,
+      印证"单调偏置是跨学派通病"。修复优先级须经<b>样本外</b>验证方可采信(17-ADR §4)。
+    </p>
+  </div>
+
+  <h2>两种考法（不能互相换算）</h2>
+  <div class="panel">
+    <ul>
+      <li><b>考法 A · 危机响应（9 个大事件）</b>：给一个历史大危机，看它当下方向判没判对。
+        测的是"<b>大事来了反应快不快</b>"。诚实定位：<b>只能代表危机反应，不代表平时水平</b>。</li>
+      <li><b>考法 B · 曲线贴合（连续每月）</b>：连续每个月预测，看它能不能<b>跟住整条价格曲线</b>。
+        你说得对——"逐月判对 20 次"太严苛（噪声小月也算一分），所以这里用 4 个由严到宽的指标一起看：</li>
+    </ul>
+    <table style="margin-top:6px">
+      <thead><tr><th>美元兑日元 · 考法B</th><th>未来1周</th><th>未来1个月</th><th>这个指标在测什么</th></tr></thead>
+      <tbody>
+      <tr><td>① 严苛逐月（错噪声月=错大月）</td><td class="pct">25%</td><td class="pct">35%</td><td>最严苛，逐月二元</td></tr>
+      <tr><td>② 幅度加权（噪声月几乎不计分）</td><td class="pct">27%</td><td class="pct">46%</td><td>更公平，大波动月才重要</td></tr>
+      <tr><td>③ 方向相关 r（曲线形状贴合）</td><td class="pct" style="color:var(--bad)">-0.08</td><td class="pct" style="color:var(--bad)">-0.01</td><td>≈0 = 预测线和真实曲线<b>毫无关联</b></td></tr>
+      <tr><td>④ 滚动3月趋势（降噪≈线性拟合）</td><td class="pct">28%</td><td class="pct">39%</td><td>看趋势不看单月</td></tr>
+      </tbody>
+    </table>
+    <ul style="margin-top:10px">
+      <li><b>诚实结论</b>：你的修正（分两种考法 + 用更公平的拟合指标）<b>方法论上完全正确，已固化进系统</b>。
+        但这次<b>连最宽松的指标也没救回</b>——方向相关 r≈0 说明预测就是一条"<b>几乎永远涨</b>"的平线
+        （20 个月 18–19 次猜涨），跟真实来回震荡的曲线根本不沾边。所以 88→30 不是"考法太严"造成的假象，
+        是<b>系统真的不会跟曲线</b>，问题是实的。</li>
+    </ul>
+  </div>
+
+  <h2>这段时间发生了什么</h2>
+  <div class="tl">
+    <div class="ev ok"><div class="t">美元兑日元：从 75% 提升到 88% ✅</div>
+      <div class="d">原来系统在 2022 俄乌战争那次判断错了——它以为"日元是避险货币会涨"，
+        但忘了"日本 100% 靠进口能源，油价飙日元反而会贬"。我们给 AI 补上这条常识后，准确率提高了。</div></div>
+    <div class="ev bad"><div class="t">美债长短期利差：测了，44%，没及格 ❌</div>
+      <div class="d">本想用"两个已有预测相减"省事地凑出一个新预测，结果发现这样算出来的数太粗糙。
+        如实记录失败，没硬凑。</div></div>
+    <div class="ev bad"><div class="t">欧元兑美元：测了，38%，没及格 ❌</div>
+      <div class="d">4 个学派 AI 对每个历史时点都一律猜"跌"，缺乏区分力。
+        唯一亮点：2022 俄乌那次猜对了（和日元同理——欧洲也依赖俄罗斯能源）。</div></div>
+    <div class="ev"><div class="t">查"为什么外接资料库帮不上忙"，找到根因</div>
+      <div class="d">系统本来能调一个"证据资料库"来辅助判断，但发现欧元等多数预测在资料库里<b>根本没建索引条目</b>，
+        所以调了也是空的。已请另一个团队补建，等他们完成才能继续验证。</div></div>
+    <div class="ev bad"><div class="t">连续测试揭穿"选题偏差"：88% → 30% ❗</div>
+      <div class="d">不再只考 9 个大事件，改成连续测 2016–2018 每个月的美元兑日元。
+        同一个系统从 88 分掉到 30 分——证明之前的高分是"手挑戏剧化题目"美化出来的。
+        这是本阶段最重要的发现：<b>整张报告卡的可信度都要打问号</b>。</div></div>
+  </div>
+
+  <h2>对你来说，这意味着什么</h2>
+  <div class="panel">
+    <div style="font-weight:700;margin-bottom:10px">✅ 声明范围内（产品承诺能做、用考法A危机响应背书）</div>
+    <ul>
+      <li><b>危机响应方向</b>：大事件来了，结构压力往哪偏——这是 9 事件测法的合法用途（改名"危机响应能力"，不再冒充整体准确率）。</li>
+      <li><b>政策驱动变量</b>：利率决议(78%)、政策锚定汇率 USD/CNH(90%)——基本面/政策本就是主导力，持续且慢，预测它合理。</li>
+      <li><b>长周期结构压力</b>：1–2 年的结构倾斜方向（基本面在长周期反而打败随机游走）。</li>
+    </ul>
+    <div style="font-weight:700;margin:16px 0 10px">🚫 明确不做（by design，不是失败）</div>
+    <ul>
+      <li>现货金价/汇率的<b>短期逐月涨跌</b>（美元兑日元连续 30%、欧元 38%、美债利差 44%）——这些低分<b>不再算"没及格"</b>，而是产品<b>主动划清的边界</b>：经济学证明这件事做不到，我们不假装能做。</li>
+      <li>连续逐月测法（考法B）保留，但只作<b>诚实边界自检</b>（"看，这就是我们不声称做的"），不再是优化目标。</li>
+    </ul>
+    <div style="font-weight:700;margin:16px 0 10px">🔬 关键验证（2026-05-15 当日补测）：连"最有利的趋势测试"也无技能</div>
+    <ul>
+      <li>用美元兑日元 <b>2021–2023 教科书级基本面超级趋势</b>（美联储 0→5.25%、日元 110→150→140）测——这是压力仪表盘<b>本该最拿手</b>的场景。</li>
+      <li>滚动3月趋势 64%、全程方向"猜对"——<b>看起来及格</b>。但我加的<b>诚实基线对照</b>戳穿了：系统 25 个月<b>全部猜"涨"</b>，"笨办法永远猜涨"也是同样的分。<b>不是技能，是"恒猜涨"撞上"这段恰好净涨 27%"。</b></li>
+      <li>铁证：<b>反转段</b>（2022 下半年日元见顶回落）系统还在猜"涨"，全错。<b>真会读压力的仪表盘会跟着翻向，它不会。</b></li>
+      <li><b>含义</b>：路线 C "我们擅长基本面趋势" 的前提，<b>对市场型汇率被证伪</b>。仅剩的指望是<b>政策驱动型判断</b>（利率决议、政策锚定汇率）——但<b>这些还没经过同样的诚实基线检验，没通过前不算数</b>。</li>
+    </ul>
+    <div style="font-weight:700;margin:16px 0 10px">🧭 考法D 诚实基线（45 月，含 2022 大反转）：罗盘当前是<span style="color:var(--bad)">负价值</span></div>
+    <ul>
+      <li>用"长周期罗盘"标准 + 诚实基线测：<b>系统 42 分 vs "永远保持均衡" 76 分</b>（满分100）。</li>
+      <li><b>大白话</b>：散户<b>跟着现在这个罗盘配置，远不如完全无视它、自己分散持有</b>。它不是"差点及格"，是<b>负价值</b>——因为市场约 53% 时间在震荡，它却几乎月月喊"涨"，反复让人瞎动、偶尔指反方向。</li>
+      <li><b>建设性的一面</b>：这个结果也<b>量化了奖品</b>——光是学会"没明确大势就说保持均衡"，分数立刻从 42 跳到 ~76（白拿）；产品真有价值 = 必须<b>显著超过 76</b>。修复目标第一次有了硬数字。</li>
+    </ul>
+    <div style="font-weight:700;margin:16px 0 10px">🧭 考法E 事件触发型（最后一搏）：还是没过</div>
+    <ul>
+      <li>只在"事前能看出有催化剂"时才发声、其余沉默——<b>系统 58 分 vs "永远保持均衡" 76 分，仍负价值</b>。</li>
+      <li><b>为什么</b>：那条"催化剂规则"60% 时间都在开口，且开口月份后来并不比沉默月份更有方向（52% vs 44%）——<b>闸门基本不起作用</b>，因为"利率在周期中/CPI在动/地缘偏紧"这些在现代市场几乎一直为真。</li>
+      <li><b>唯一亮点</b>：当系统开口、且当月真有大行情时，方向猜对率 64–77%——引擎<b>在真有大势时确实有方向判断力</b>，但"何时是真有大势"事前识别不出来，这点本事被埋没。</li>
+    </ul>
+    <div class="panel" style="background:#fdeceb;border:1px solid #f3c9c4;margin:16px 0 0;padding:16px 18px">
+      <div style="font-weight:700;color:#b42318;margin-bottom:6px">诚实战略结论</div>
+      作为"方向预测器/罗盘"，在我们设计的<b>任何诚实检验</b>下（9事件→连续→压力趋势→罗盘→事件触发），
+      本引擎对散户<b>没有可证明的价值</b>。唯一稳健的资产是<b>这套诚实评估方法论本身</b>——
+      它每一次都拦下了一个会被包装成"待优化"的假象。残留的非预测价值是把它当
+      <b>多学派宏观叙事解释/教学工具</b>（不赌方向）。下一步是战略抉择。
+    </div>
+  </div>
+
+  <h2>跑一次测试的代价</h2>
+  <div class="panel">
+    <ul>
+      <li>测 1 个预测对象 ≈ <b>8–16 分钟</b>：要让 4 个学派 AI 把 8–9 个历史场景<b>逐个重新预测一遍</b>。</li>
+      <li>慢主要慢在等 AI 一次次回话，不是逻辑本身慢；已经让 4 个学派同时跑了。</li>
+      <li>用的是较快较省的 AI 模型（gpt-5.4-mini）。</li>
+    </ul>
+  </div>
+
+  <h2>🔬 附：当时看到的数 vs 后来改过的数（gap 研究数据 · C 交付）</h2>
+  <div class="panel">
+    <ul>
+      <li><b>这是什么</b>：13 个美国宏观大数，"当时官方第一次公布的值"和"今天修订定稿的值"差多少。
+        <span style="color:#667">像考完试老师过段时间又重算分——史书上记的是改后的分，不是当时报的那个。</span></li>
+      <li><b>最硬一句</b>：<b>GDP 增速事后平均被改写 0.74 个百分点（最大 2.03）</b>——当时决策者看到的世界，
+        和今天史书上的，系统性不一样。M2 同比改 ~0.34、核心 CPI 同比改 ~0.16（较小）。这层是"yoy、换基不变"，<b>量级可信</b>。</li>
+      <li><b>各自原单位、⚠️ 不能横着比大小</b>：占 GDP 比那几项被事后改得更多——私人信贷/GDP 平均 ~3.3（最大 10.6）、
+        公共债务 ~2.0、财政赤字 ~1.6、私人投资 ~0.7；失业 0.14、参与率 0.18、NAIRU 0.22、NFCI 0.14（各自单位不同，只能各序列自己纵看）。</li>
+      <li><b>排除不算</b>：potential_gdp（$bn 绝对额，单位/换基混淆）、TFP（只有 2 个样本太薄）——只留档，不当"修订幅度"用。</li>
+    </ul>
+    <div class="panel" style="background:#fdeceb;border:1px solid #f3c9c4;margin:16px 0 0;padding:16px 18px">
+      <div style="font-weight:700;color:#b42318;margin-bottom:6px">诚实边界（与数据不可拆）</div>
+      🔴 <b>这是研究数据，不是预测信号</b>；任何「拿 gap 去预测/择时」明令禁止；<b>gap 绝不回流任何决策（单向墙）</b>。
+      覆盖起点逐序列不同，早于起点 = 没有当时值，<b>留白、不拿修订值顶替</b>；
+      每序列约 12 个采样点（TFP=2）→ 只作<b>方向性/量级感，不是统计置信</b>；
+      勿与 #1 那个 67.9% 混引（口径不同）。受众 = 研究/教育/咨询，不是拿它赚钱的散户。
+    </div>
+  </div>
+
+  <div class="foot">
+    这个网页就是项目的「测试记录本」（以前没有，现在有了）。<br>
+    每次重新测完，就把对应那行的百分比更新一下，并把"⚠️ 升级前的旧分"改成"✅ 刚测过，可信"。
+  </div>
+
+</div>
+</body>
+</html>

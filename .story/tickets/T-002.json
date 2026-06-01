@@ -1,0 +1,12 @@
+{
+  "blockedBy": [],
+  "completedDate": null,
+  "createdDate": "2026-05-25",
+  "description": "Blocker 1 的具体执行. 真 vintage 接入须全新一轮预注册跑前冻结,且 A+C 锁下未授权. 工作量真实(缓存重构 + L0/L1 全适配).",
+  "id": "T-002",
+  "order": 20,
+  "phase": "p0",
+  "status": "open",
+  "title": "执行: 接 FRED ALFRED 真 vintage (含缓存重构)",
+  "type": "task"
+}

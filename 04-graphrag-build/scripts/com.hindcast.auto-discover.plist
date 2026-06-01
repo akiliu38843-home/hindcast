@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  macOS launchd plist — runs auto_discover.py every Monday at 09:00.
+
+  Install (one-time):
+    cp scripts/com.hindcast.auto-discover.plist ~/Library/LaunchAgents/
+    launchctl load ~/Library/LaunchAgents/com.hindcast.auto-discover.plist
+
+  Disable / uninstall:
+    launchctl unload ~/Library/LaunchAgents/com.hindcast.auto-discover.plist
+    rm ~/Library/LaunchAgents/com.hindcast.auto-discover.plist
+
+  Verify it's loaded:
+    launchctl list | grep hindcast
+
+  Run on demand (don't wait for Monday):
+    launchctl start com.hindcast.auto-discover
+
+  Logs land in 04-graphrag-build/logs/auto-discover.{out,err}.log
+
+  EDIT THESE BEFORE INSTALL:
+    - WorkingDirectory: absolute path to 04-graphrag-build/
+    - ProgramArguments[0]: absolute path to venv/bin/python3
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.hindcast.auto-discover</string>
+
+  <key>WorkingDirectory</key>
+  <string>/Users/a26976/Desktop/Hindcast-鉴往/04-graphrag-build</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/a26976/Desktop/Hindcast-鉴往/04-graphrag-build/venv/bin/python3</string>
+    <string>scripts/auto_discover.py</string>
+    <string>--auto-ingest</string>
+    <!-- intentionally omitting --auto-promote: human reviews and runs
+         scripts/promote_papers.sh manually -->
+  </array>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>NO_PROXY</key>
+    <string>*</string>
+    <key>PATH</key>
+    <string>/usr/local/bin:/usr/bin:/bin</string>
+  </dict>
+
+  <!-- Weekly: Monday 09:00 -->
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Weekday</key>
+    <integer>1</integer>
+    <key>Hour</key>
+    <integer>9</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+
+  <key>StandardOutPath</key>
+  <string>/Users/a26976/Desktop/Hindcast-鉴往/04-graphrag-build/logs/auto-discover.out.log</string>
+
+  <key>StandardErrorPath</key>
+  <string>/Users/a26976/Desktop/Hindcast-鉴往/04-graphrag-build/logs/auto-discover.err.log</string>
+
+  <key>RunAtLoad</key>
+  <false/>
+</dict>
+</plist>
